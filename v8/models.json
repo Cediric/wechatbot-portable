@@ -1,0 +1,53 @@
+{
+  "main": {
+    "model": "gemini-4-hydrogen",
+    "generationConfig": {
+      "thinkingConfig": {
+        "thinkingLevel": "LOW"
+      }
+    }
+  },
+  "image": {
+    "provider": "main",
+    "model": "gemini-nano-banana-3",
+    "generationConfig": {
+      "imageConfig": {
+        "imageSize": "1K"
+      }
+    },
+    "max_images_per_request": 1,
+    "automatic_paid_retries": 0
+  },
+  "voice": {
+    "endpoint": "https://api.fish.audio/v1/tts",
+    "token_env": "FISH_AUDIO_API_KEY",
+    "headers": {
+      "model": "s3-pro-free"
+    },
+    "body_defaults": {
+      "format": "mp3"
+    },
+    "allow_paid_fallback": false,
+    "on_quota_exhausted": "text_if_voice_not_sent"
+  },
+  "memory": {
+    "enabled": true,
+    "shared": true,
+    "scope": "same_account_same_verified_user",
+    "shareable_fields": [
+      "preferred_name",
+      "public_preferences"
+    ],
+    "share_private_transcripts": false,
+    "share_private_media": false,
+    "group_requires_public_visibility": true
+  },
+  "worker": {
+    "model": "deepseek-flash",
+    "generationConfig": {
+      "thinkingConfig": {
+        "thinkingLevel": "LOW"
+      }
+    }
+  }
+}

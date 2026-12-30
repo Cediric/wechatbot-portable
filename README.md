@@ -4,6 +4,8 @@
 
 **[下载 Windows 便携版 · v7.0.0](https://github.com/Cediric/wechatbot-portable/releases/download/v7.0.0/wechatbot-v7.0.0-portable.zip)** · [所有版本](https://github.com/Cediric/wechatbot-portable/releases) · [更新记录](CHANGES.md)
 
+**[试用 v8.0.0 Beta 1](https://github.com/Cediric/wechatbot-portable/releases/tag/v8.0.0-beta.1)** · [安装说明](v8/README.md) · 需要现有 v7 桥接环境和 Node.js 24，默认预演、朋友圈关闭。
+
 ## 先跑通一条私聊
 
 1. 在 **Windows 10/11 64 位**上登录桌面微信，在 WeFlow 选中同一账号，确认数据库连接成功。在 WeFlow 的「设置 → API 服务」开启 HTTP 服务和「主动推送」。已适配的 WeFlow 6.3.2 需要生成连接令牌。

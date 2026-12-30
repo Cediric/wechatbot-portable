@@ -1,0 +1,21 @@
+{
+  "bridge": "",
+  "base": "",
+  "api_key": "",
+  "worker_base": "https://api.deepseek.com",
+  "worker_key": "",
+  "owner": "",
+  "private_terms": [],
+  "allow": [],
+  "moments_enabled": false,
+  "moments_contacts": [],
+  "moments_write": false,
+  "moments_publish": false,
+  "groups": "mention",
+  "anime_sync": true,
+  "daily_calls": 60,
+  "daily_worker": 8,
+  "daily_images": 2,
+  "explore": false,
+  "fish_reference_id": ""
+}

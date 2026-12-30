@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>银月 · 运行记录</title>
+<style>
+body{background:#101820;color:#eaf2f6;font:15px/1.65 system-ui;margin:6vh auto;width:min(92%,940px)}
+header,section{display:flex;justify-content:space-between;gap:24px;align-items:center}button,article{border:1px solid #384852;border-radius:14px;padding:20px;background:#17232c;color:inherit}button{cursor:pointer;padding:10px 25px}article{flex:1;align-self:stretch}small,b{color:#93d7c8;letter-spacing:2px}h1{margin:4px 0}p{color:#abc0ca}div{display:flex;justify-content:space-between;border-top:1px solid #2a3a45;padding:10px 0}time{color:#95a9b8} @media(max-width:680px){section{flex-direction:column}}
+</style>
+<header><h1>☾ 银月 <small id="mode"></small></h1><button id="toggle" disabled>连接中</button></header>
+<p>主会话 · Hydrogen LOW　 /　 外包 · DeepSeek Flash LOW</p>
+<p id="story"></p><p id="billing" role="alert" style="color:#ffbf87"></p><article><b>每日用量</b><main id="usage"></main></article><br>
+<article><b>模型与媒体 · 首字 / 完成</b><main id="latency"></main></article><br>
+<section><article><b>委托与提醒</b><main id="jobs"></main></article><article><b>消息记录</b><main id="activity"></main></article></section>
+<br><article><b>朋友圈 · 最近阶段耗时</b><main id="moments"></main></article>
+<script>
+let paused=false
+const $=id=>document.getElementById(id)
+const labels={main:'银月',worker:'外包',images:'生图',in:'收到消息',viewed:'旁观',sent:'已发出',sending:'投递中',uncertain:'待核验',preview:'预演',remind:'提醒',follow:'主动跟进',delegate:'外包',working:'执行中',queued:'排队',ready:'待验收',cancelled:'已取消',review:'需核验',explore:'自主探索',skipped:'已跳过'}
+function show(key,items){
+ $(key).replaceChildren(...items.map(pair=>{let row=document.createElement('div');for(let value of pair){let el=document.createElement('span');el.textContent=value;row.append(el)}return row}))
+ if(!items.length)$(key).textContent='暂无记录'
+}
+async function update(){
+ try{
+ const s=await (await fetch('/status')).json()
+ paused=s.paused
+ $('story').textContent='凡人修仙传 · 第 '+s.story.latest+' 集　'+s.story.status+'　'+s.story.checked
+ $('mode').textContent=paused?'暂停中':s.mode==='live'?'实发':'预演'
+ $('toggle').disabled=false
+ $('toggle').textContent=paused?'恢复':'暂停'
+ show('usage',s.usage.map(i=>[i.day+' · '+labels[i.kind],i.n+' 次　'+i.tokens+' tokens']))
+ show('jobs',s.jobs.map(i=>[labels[i.kind]+' · '+new Date(i.due*1000).toLocaleString(),labels[i.state]||i.state]))
+ show('activity',s.activity.map(i=>[new Date(i.at*1000).toLocaleTimeString(),labels[i.status]||i.status]))
+ const names={main:'Hydrogen',worker:'DeepSeek',voice:'Fish Audio',draw:'Nano Banana 3'}
+ $('billing').textContent=s.billing.length?s.billing.map(k=>names[k]).join('、')+' 返回 402，已暂停该模型。恢复额度后重启服务。':''
+ show('latency',s.latency.map(i=>[names[i.kind],(i.first==null?'—':i.first+' ms')+' / '+i.total+' ms']))
+ const stages={open:'打开窗口',desktop:'桌面操作总计',account:'核验账号',author:'核验作者',cache:'读取缓存',decision:'模型决策',locate:'定位动态',receipt:'后台核验'}
+ show('moments',s.moments.map(i=>[stages[i.stage]||i.stage,i.ms+' ms']))
+ if(!s.moments_enabled)$('moments').textContent='已关闭'
+ }catch{$('mode').textContent='连接断开';$('toggle').disabled=true}
+}
+$('toggle').onclick=async()=>{await fetch(paused?'/resume':'/pause',{method:'POST',headers:{'X-Local':'1'}});update()}
+update();setInterval(update,4000)
+</script></html>
